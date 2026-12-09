@@ -98,8 +98,32 @@ def preview(data):
 LABELS = ('stayed_for_demo', 'left_early')
 WINDOW = 180
 SHADOW = False
+# Updated population rule: parties of at most eight form the small tier
+# (八人以下) and parties of exactly twelve form the twelve-person tier
+# (十二人分档). The pooled ranking that mixed the two tiers is void for
+# large-group route review; see domain.large_group.
+SMALL_TIER = 'small'
+TWELVE_TIER = 'twelve'
+OTHER_TIER = 'other'
+SMALL_MAX_SIZE = 8
+TWELVE_SIZE = 12
 ACTIONS = dict(stage='stage-craft-rotation', publish='publish-craft-rotation', bind='bind-demo-host',
-               observe='ingest-demonstrator-checkin', decide='suggest-next-craft-stop', feedback='record-demo-transfer')
+               observe='ingest-demonstrator-checkin', decide='suggest-next-craft-stop', feedback='record-demo-transfer',
+               large_group_review='review-large-group-route',
+               large_group_route_review='large-group-route-review',
+               route_review='review-large-group-route',
+               large_group_summary='summarize-large-group-observations')
+
+
+def tier_for_size(size):
+    """Canonical size tier for a party headcount under the updated rule."""
+    if type(size) is not int or size < 1:
+        raise ValueError('party size must be a positive integer')
+    if size <= SMALL_MAX_SIZE:
+        return SMALL_TIER
+    if size == TWELVE_SIZE:
+        return TWELVE_TIER
+    return OTHER_TIER
 
 
 def option(data):
@@ -120,8 +144,22 @@ def observation(schema, data):
 
 def context(data):
     earlier = data.get('previous', [])
+    visitors = integer_field(data, 'party_size', 50, 1)
+    tier = data.get('party_tier', data.get('tier'))
+    if tier is None:
+        tier = tier_for_size(visitors)
+    elif isinstance(tier, str):
+        # Normalize the common tier spellings without importing the review module.
+        normalized = ''.join(ch for ch in tier.strip().casefold() if ch.isalnum() or ch in '-_').replace('_', '-')
+        if normalized in ('small', 'under-eight', 'under-8', 'under8', 'eight-or-less', 'le-8', 'lt-8'):
+            tier = SMALL_TIER
+        elif normalized in ('twelve', 'large', 'large-12', 'big-12', 'twelve-person', 'party-12', 'size-12'):
+            tier = TWELVE_TIER
+        else:
+            tier = tier_for_size(visitors)
     return {'segment': identifier(data['lane'],'lane'), 'from': integer_field(data,'slot',86399),
-            'duration': integer_field(data,'minutes_left',90,1), 'visitors': integer_field(data,'party_size',50,1),
+            'duration': integer_field(data,'minutes_left',90,1), 'visitors': visitors,
+            'tier': tier,
             'accessible': switch(data['accessible'],'accessible'), 'previous': identifiers(earlier,'previous') if earlier else []}
 
 

@@ -10,7 +10,8 @@ def configure(db):
     db.execute('''CREATE TABLE IF NOT EXISTS dispatch_receipt(
         seq INTEGER PRIMARY KEY, receipt TEXT NOT NULL UNIQUE, scope TEXT NOT NULL,
         segment TEXT NOT NULL, epoch INTEGER NOT NULL REFERENCES transition(epoch),
-        at INTEGER NOT NULL, item TEXT, request_hash TEXT NOT NULL, result TEXT NOT NULL
+        at INTEGER NOT NULL, item TEXT, request_hash TEXT NOT NULL, result TEXT NOT NULL,
+        party_size INTEGER, party_tier TEXT
     )''')
     db.execute('''CREATE TABLE IF NOT EXISTS traffic_lease(
         subject TEXT NOT NULL, family TEXT NOT NULL, scope TEXT NOT NULL,
@@ -75,9 +76,12 @@ def run(db, data, policy):
             raise ServiceError(409, 'receipt_invalidated', 'Live decision changed since this receipt was issued')
         return {**output, 'reused': True}
     lease(db, request, output, active, policy)
-    db.execute('''INSERT INTO dispatch_receipt(receipt,scope,segment,epoch,at,item,request_hash,result)
-        VALUES(?,?,?,?,?,?,?,?)''', (receipt, request['scope'], policy.segment(request['input']), active['epoch'],
-                                    request['at'], output['selected'], signature, encode(output)))
+    context_input = request['input']
+    db.execute('''INSERT INTO dispatch_receipt(receipt,scope,segment,epoch,at,item,request_hash,result,
+            party_size,party_tier)
+        VALUES(?,?,?,?,?,?,?,?,?,?)''', (receipt, request['scope'], policy.segment(request['input']), active['epoch'],
+                                    request['at'], output['selected'], signature, encode(output),
+                                    context_input.get('visitors'), context_input.get('tier')))
     return {**output, 'reused': False}
 
 

@@ -17,6 +17,15 @@ python3 -m service --db state/live.sqlite3 serve
 
 使用 Python 3.11.2。已有 pytest 的环境也可以运行 `pytest -q`。`demo` 读取 `fixtures/demo.json` 并校验每一步的响应。首次演示使用新的 SQLite 路径，下一次完整演示可换一个路径。每个业务动作都是 CLI 子命令，可用 `--input` 接收 JSON 文件或标准输入。`snapshot` 如遇同名目标会返回结构化冲突，`inspect-snapshot --sha256` 可核对预期摘要。
 
+大团路线复核的专属叙事（八小团织篮成功、两个十二人大团织篮早退、竹编十二人一成一败；人数按八人以下/十二人分档、旧排名作废；第三批十二人复核后唯一改走竹编，回执写明织篮一方损失；重试不新增样本；200 条汇总亚秒返回）可直接运行：
+
+```sh
+python3 -m service --db state/large-group.sqlite3 demo --scenario fixtures/large-group-route-review.json
+python3 -m unittest tests.test_large_group_route_review -v
+```
+
+规则、动作别名与回执字段见[大团路线复核说明](docs/LARGE_GROUP_ROUTE_REVIEW.md)，HTTP 样例见 [examples/large-group-route-review.http](examples/large-group-route-review.http)。
+
 ## 容器运行
 
 ```sh
@@ -45,12 +54,13 @@ service/             业务服务包
     dispatch.py        Issue reproducible online decisions, manage leases, and gate shadow promotion.
     editions.py        Prepare an immutable candidate edition and compare-and-swap its active head.
     events.py          Attribute feedback and report bounded samples by publication epoch.
+    large_group.py     Large-group route review: size-tier evidence, original-ID lookup, unique continuation and alternative-loss receipt.
     live_sources.py    Keep an ordered live feed with quarantined payloads and source binding epochs.
     strategy.py        Decision inputs, operator previews, and the service-specific policy.
     workflow.py        Wire the operator's actions to publication, input, and exposure transactions.
-tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
-docs/                API、运维与业务操作步骤
+tests/               领域规则、持久化、HTTP 与 CLI 的回归测试（含 test_large_group_route_review.py）
+fixtures/            演示步骤及可复用业务示例输入（含 large-group-route-review.json）
+docs/                API、运维与业务操作步骤（含 LARGE_GROUP_ROUTE_REVIEW.md 大团路线复核契约）
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建
 compose.yaml         本机 API 服务、健康检查和 SQLite 命名卷
@@ -63,4 +73,5 @@ Makefile             test、demo 和 run 快捷命令
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [大团路线复核](docs/LARGE_GROUP_ROUTE_REVIEW.md)
 - [备份与恢复](docs/OPERATIONS.md)

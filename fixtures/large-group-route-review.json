@@ -1,0 +1,678 @@
+[
+  {
+    "action": "stage-craft-rotation",
+    "data": {
+      "name": "large-group-narrative",
+      "baseline": "basket-stop",
+      "ttl": 600,
+      "budget": 200,
+      "min_sample": 3,
+      "scope_floor": 1,
+      "holdout_bp": 0,
+      "entries": [
+        {
+          "key": "basket-stop",
+          "label": "zhilan basket weaving stall",
+          "craft": "basket",
+          "lanes": [
+            "lane-2"
+          ],
+          "from": 52200,
+          "until": 53700,
+          "duration_minutes": 10,
+          "capacity": 60,
+          "accessible": true
+        },
+        {
+          "key": "bamboo-stop",
+          "label": "zhubian bamboo weaving stall",
+          "craft": "bamboo",
+          "lanes": [
+            "lane-2"
+          ],
+          "from": 52680,
+          "until": 54000,
+          "duration_minutes": 10,
+          "capacity": 24,
+          "accessible": true
+        }
+      ]
+    },
+    "expect": {
+      "edition": 1,
+      "accepted": 2
+    }
+  },
+  {
+    "action": "publish-craft-rotation",
+    "data": {
+      "edition": 1,
+      "epoch": 0,
+      "at": 80
+    },
+    "expect": {
+      "edition": 1,
+      "epoch": 1
+    }
+  },
+  {
+    "action": "bind-demo-host",
+    "data": {
+      "scope": "market-street",
+      "key": "basket-stop",
+      "expected_generation": 0,
+      "at": 90
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "bind-demo-host",
+    "data": {
+      "scope": "market-street",
+      "key": "bamboo-stop",
+      "expected_generation": 0,
+      "at": 90
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "ingest-demonstrator-checkin",
+    "data": {
+      "scope": "market-street",
+      "key": "basket-stop",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 1,
+      "at": 100,
+      "payload": {
+        "present": true,
+        "visitors": 10
+      }
+    },
+    "expect": {
+      "recorded": "usable"
+    }
+  },
+  {
+    "action": "ingest-demonstrator-checkin",
+    "data": {
+      "scope": "market-street",
+      "key": "bamboo-stop",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 2,
+      "at": 100,
+      "payload": {
+        "accepting": true,
+        "current_people": 3,
+        "minutes_delayed": 0
+      }
+    },
+    "expect": {
+      "recorded": "usable"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 101,
+      "receipt": "morning-basket-small-01",
+      "party_size": 2
+    },
+    "expect": {
+      "selected": "basket-stop",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-small-01",
+      "event": "ev-basket-small-01",
+      "at": 102,
+      "received": 102,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 101,
+      "receipt": "morning-basket-small-02",
+      "party_size": 4
+    },
+    "expect": {
+      "selected": "basket-stop",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-small-02",
+      "event": "ev-basket-small-02",
+      "at": 102,
+      "received": 102,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 101,
+      "receipt": "morning-basket-small-03",
+      "party_size": 6
+    },
+    "expect": {
+      "selected": "basket-stop",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-small-03",
+      "event": "ev-basket-small-03",
+      "at": 102,
+      "received": 102,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 101,
+      "receipt": "morning-basket-small-04",
+      "party_size": 8
+    },
+    "expect": {
+      "selected": "basket-stop",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-small-04",
+      "event": "ev-basket-small-04",
+      "at": 102,
+      "received": 102,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 101,
+      "receipt": "morning-basket-small-05",
+      "party_size": 4
+    },
+    "expect": {
+      "selected": "basket-stop",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-small-05",
+      "event": "ev-basket-small-05",
+      "at": 102,
+      "received": 102,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 101,
+      "receipt": "morning-basket-small-06",
+      "party_size": 6
+    },
+    "expect": {
+      "selected": "basket-stop",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-small-06",
+      "event": "ev-basket-small-06",
+      "at": 102,
+      "received": 102,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 101,
+      "receipt": "morning-basket-small-07",
+      "party_size": 8
+    },
+    "expect": {
+      "selected": "basket-stop",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-small-07",
+      "event": "ev-basket-small-07",
+      "at": 102,
+      "received": 102,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 101,
+      "receipt": "morning-basket-small-08",
+      "party_size": 4
+    },
+    "expect": {
+      "selected": "basket-stop",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-small-08",
+      "event": "ev-basket-small-08",
+      "at": 102,
+      "received": 102,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 103,
+      "receipt": "morning-basket-large-01",
+      "party_size": 12
+    },
+    "expect": {
+      "selected": "basket-stop"
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-large-01",
+      "event": "ev-basket-large-01",
+      "at": 105,
+      "received": 105,
+      "label": "left_early"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 103,
+      "receipt": "morning-basket-large-02",
+      "party_size": 12
+    },
+    "expect": {
+      "selected": "basket-stop"
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-basket-large-02",
+      "event": "ev-basket-large-02",
+      "at": 105,
+      "received": 105,
+      "label": "left_early"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "basket-stop"
+    }
+  },
+  {
+    "action": "ingest-demonstrator-checkin",
+    "data": {
+      "scope": "market-street",
+      "key": "basket-stop",
+      "generation": 1,
+      "sequence": 2,
+      "schema": 77,
+      "at": 106,
+      "payload": {
+        "accepting": true
+      }
+    },
+    "expect": {
+      "recorded": "quarantined"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 107,
+      "receipt": "morning-bamboo-large-01",
+      "party_size": 12
+    },
+    "expect": {
+      "selected": "bamboo-stop"
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-bamboo-large-01",
+      "event": "ev-bamboo-large-01",
+      "at": 109,
+      "received": 109,
+      "label": "stayed_for_demo"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "bamboo-stop"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 108,
+      "receipt": "morning-bamboo-large-02",
+      "party_size": 12
+    },
+    "expect": {
+      "selected": "bamboo-stop"
+    }
+  },
+  {
+    "action": "record-demo-transfer",
+    "data": {
+      "receipt": "morning-bamboo-large-02",
+      "event": "ev-bamboo-large-02",
+      "at": 110,
+      "received": 110,
+      "label": "left_early"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "bamboo-stop"
+    }
+  },
+  {
+    "action": "ingest-demonstrator-checkin",
+    "data": {
+      "scope": "market-street",
+      "key": "basket-stop",
+      "generation": 1,
+      "sequence": 3,
+      "schema": 2,
+      "at": 112,
+      "payload": {
+        "accepting": true,
+        "current_people": 10,
+        "minutes_delayed": 0
+      }
+    },
+    "expect": {
+      "recorded": "usable"
+    }
+  },
+  {
+    "action": "suggest-next-craft-stop",
+    "data": {
+      "scope": "market-street",
+      "lane": "lane-2",
+      "slot": 52200,
+      "minutes_left": 90,
+      "accessible": true,
+      "previous": [],
+      "at": 130,
+      "receipt": "third-batch-twelve",
+      "party_size": 12
+    },
+    "expect": {
+      "selected": "basket-stop"
+    }
+  },
+  {
+    "action": "review-large-group-route",
+    "data": {
+      "review_id": "review-third-batch-12",
+      "scope": "market-street",
+      "at": 140,
+      "party_size": 12,
+      "original_stop": "basket-stop",
+      "alternative_stop": "bamboo-stop",
+      "linked_receipt": "third-batch-twelve",
+      "lane": "lane-2",
+      "accessible": true,
+      "slot": 52200,
+      "minutes_left": 90,
+      "connection_at": 53100,
+      "start_delay_seconds": 480,
+      "rebookable": true,
+      "observation_refs": [
+        "morning-basket-small-01",
+        "morning-basket-small-02",
+        "morning-basket-small-03",
+        "morning-basket-small-04",
+        "morning-basket-small-05",
+        "morning-basket-small-06",
+        "morning-basket-small-07",
+        "morning-basket-small-08",
+        "ev-basket-large-01",
+        "ev-basket-large-02",
+        "morning-bamboo-large-01",
+        "morning-bamboo-large-02"
+      ]
+    },
+    "expect": {
+      "decision": "switch_alternative",
+      "selected": "bamboo-stop",
+      "continuation": "bamboo-stop",
+      "tier": "twelve",
+      "reused": false,
+      "resolved_refs": 12
+    }
+  },
+  {
+    "action": "review-large-group-route",
+    "data": {
+      "review_id": "review-third-batch-12",
+      "scope": "market-street",
+      "at": 140,
+      "party_size": 12,
+      "original_stop": "basket-stop",
+      "alternative_stop": "bamboo-stop",
+      "linked_receipt": "third-batch-twelve",
+      "lane": "lane-2",
+      "accessible": true,
+      "slot": 52200,
+      "minutes_left": 90,
+      "connection_at": 53100,
+      "start_delay_seconds": 480,
+      "rebookable": true,
+      "observation_refs": [
+        "morning-basket-small-01",
+        "morning-basket-small-02",
+        "morning-basket-small-03",
+        "morning-basket-small-04",
+        "morning-basket-small-05",
+        "morning-basket-small-06",
+        "morning-basket-small-07",
+        "morning-basket-small-08",
+        "ev-basket-large-01",
+        "ev-basket-large-02",
+        "morning-bamboo-large-01",
+        "morning-bamboo-large-02"
+      ]
+    },
+    "expect": {
+      "decision": "switch_alternative",
+      "selected": "bamboo-stop",
+      "reused": true
+    }
+  },
+  {
+    "action": "read-large-group-review",
+    "data": {
+      "review_id": "review-third-batch-12"
+    },
+    "expect": {
+      "decision": "switch_alternative",
+      "selected": "bamboo-stop",
+      "continuation": "bamboo-stop"
+    }
+  },
+  {
+    "action": "summarize-large-group-observations",
+    "data": {
+      "scope": "market-street",
+      "epoch": 1,
+      "at": 140,
+      "limit": 200
+    },
+    "expect": {
+      "total": 13,
+      "labeled": 12
+    }
+  },
+  {
+    "action": "lookup-large-group-observations",
+    "data": {
+      "scope": "market-street",
+      "observation_refs": [
+        "ev-basket-large-01",
+        "morning-bamboo-large-02"
+      ]
+    },
+    "expect": {
+      "resolved": 2
+    }
+  },
+  {
+    "action": "list-large-group-reviews",
+    "data": {
+      "scope": "market-street",
+      "limit": 10
+    },
+    "expect": {
+      "count": 1
+    }
+  }
+]

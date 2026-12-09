@@ -1,0 +1,111 @@
+@base = http://127.0.0.1:19815
+
+### Large-group route review: third twelve-party batch, old queue at basket (织篮),
+### tier evidence 0/2 basket vs 1/2 bamboo (竹编), 14:45 feeder, bamboo +8 min.
+### Prerequisite state is the 39-step narrative fixture:
+###   python3 -m service --db state/large-group.sqlite3 demo \
+###     --scenario fixtures/large-group-route-review.json
+### Expected: decision "switch_alternative", selected/continuation "bamboo-stop",
+### alternative_loss.key "basket-stop", resolved_refs 12.
+POST {{base}}/v1/actions/review-large-group-route
+Content-Type: application/json
+Idempotency-Key: large-group-review-001
+
+{
+  "review_id": "review-third-batch-12-http",
+  "scope": "market-street",
+  "at": 140,
+  "party_size": 12,
+  "original_stop": "basket-stop",
+  "alternative_stop": "bamboo-stop",
+  "linked_receipt": "third-batch-twelve",
+  "lane": "lane-2",
+  "accessible": true,
+  "slot": 52200,
+  "minutes_left": 90,
+  "connection_at": 53100,
+  "start_delay_seconds": 480,
+  "rebookable": true,
+  "observation_refs": [
+    "morning-basket-small-01",
+    "morning-basket-small-02",
+    "morning-basket-small-03",
+    "morning-basket-small-04",
+    "morning-basket-small-05",
+    "morning-basket-small-06",
+    "morning-basket-small-07",
+    "morning-basket-small-08",
+    "ev-basket-large-01",
+    "ev-basket-large-02",
+    "morning-bamboo-large-01",
+    "morning-bamboo-large-02"
+  ]
+}
+
+###
+# Retry with the same Idempotency-Key and body: HTTP envelope replayed=true;
+# the business receipt is the same single review (no new samples).
+POST {{base}}/v1/actions/review-large-group-route
+Content-Type: application/json
+Idempotency-Key: large-group-review-001
+
+{
+  "review_id": "review-third-batch-12-http",
+  "scope": "market-street",
+  "at": 140,
+  "party_size": 12,
+  "original_stop": "basket-stop",
+  "alternative_stop": "bamboo-stop",
+  "lane": "lane-2",
+  "accessible": true,
+  "slot": 52200,
+  "minutes_left": 90,
+  "connection_at": 53100,
+  "start_delay_seconds": 480,
+  "rebookable": true,
+  "observation_refs": [
+    "morning-basket-small-01",
+    "morning-basket-small-02",
+    "morning-basket-small-03",
+    "morning-basket-small-04",
+    "morning-basket-small-05",
+    "morning-basket-small-06",
+    "morning-basket-small-07",
+    "morning-basket-small-08",
+    "ev-basket-large-01",
+    "ev-basket-large-02",
+    "morning-bamboo-large-01",
+    "morning-bamboo-large-02"
+  ]
+}
+
+###
+# Read back the frozen review receipt and the rejected route's loss.
+POST {{base}}/v1/actions/read-large-group-review
+Content-Type: application/json
+
+{
+  "review_id": "review-third-batch-12-http"
+}
+
+###
+# 200-row style bounded summary by tier and route.
+POST {{base}}/v1/actions/summarize-large-group-observations
+Content-Type: application/json
+
+{
+  "scope": "market-street",
+  "epoch": 1,
+  "at": 140,
+  "limit": 200
+}
+
+###
+# Re-query original observations by their original receipt/event numbers.
+POST {{base}}/v1/actions/lookup-large-group-observations
+Content-Type: application/json
+
+{
+  "scope": "market-street",
+  "observation_refs": ["ev-basket-large-01", "morning-bamboo-large-02"]
+}
